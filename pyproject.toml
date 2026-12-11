@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "open-minutes"
+version = "0.1.0"
+description = "BYOK meeting transcription and minutes: diarized transcripts, speaker naming, glossary repair, and minutes via OpenAI, Anthropic or Gemini."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "open-minutes contributors" }]
+keywords = ["meeting minutes", "transcription", "diarization", "openai", "anthropic", "gemini", "byok"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Office/Business",
+]
+dependencies = [
+  "openai>=1.99",
+  "httpx>=0.27",
+  "python-docx>=1.1",
+  "python-dotenv>=1.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+embeddings = ["speechbrain>=1.0", "torch>=2.1", "torchaudio>=2.1", "numpy>=1.24"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+open-minutes = "open_minutes.cli:main"
+
+[project.urls]
+Homepage = "https://minutes.mrjacklee.com"
+Repository = "https://github.com/hanjie941/open-minutes"
+Issues = "https://github.com/hanjie941/open-minutes/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/open_minutes"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/open_minutes", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

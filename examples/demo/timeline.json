@@ -1,0 +1,74 @@
+[
+  {
+    "speaker": "Maya",
+    "start": 0.0,
+    "end": 9.65,
+    "text": "Okay, let's get started. This is the weekly sync for the Fernleaf mobile app. We have three things today: the beta launch date, the onboarding redesign, and the analytics migration."
+  },
+  {
+    "speaker": "Daniel",
+    "start": 10.1,
+    "end": 16.18,
+    "text": "Thanks. On the beta, QA signed off on build forty two yesterday. The only open issue is a crash on older Android tablets."
+  },
+  {
+    "speaker": "Maya",
+    "start": 16.63,
+    "end": 18.51,
+    "text": "Do we know how many users that affects?"
+  },
+  {
+    "speaker": "Daniel",
+    "start": 18.96,
+    "end": 22.17,
+    "text": "About two percent of the test group. I think we can ship a fix by Wednesday."
+  },
+  {
+    "speaker": "Priya",
+    "start": 22.62,
+    "end": 28.98,
+    "text": "If the fix lands by Wednesday, I'd propose we launch the beta on Monday the fourteenth. Marketing needs at least three days for the announcement."
+  },
+  {
+    "speaker": "Maya",
+    "start": 29.43,
+    "end": 36.29,
+    "text": "That works for me. So the decision is: the beta launches Monday, as long as the tablet fix is merged by Wednesday."
+  },
+  {
+    "speaker": "Priya",
+    "start": 36.74,
+    "end": 43.0,
+    "text": "On onboarding, the new flow cuts sign up from seven steps to four. Early tests show completion going up, but the sample is small."
+  },
+  {
+    "speaker": "Daniel",
+    "start": 43.45,
+    "end": 45.67,
+    "text": "We should run it as an A B test before we commit to it."
+  },
+  {
+    "speaker": "Maya",
+    "start": 46.12,
+    "end": 50.17,
+    "text": "Agreed. Priya, can you set up the experiment and share results in two weeks?"
+  },
+  {
+    "speaker": "Priya",
+    "start": 50.62,
+    "end": 51.66,
+    "text": "Yes, I'll own that."
+  },
+  {
+    "speaker": "Daniel",
+    "start": 52.11,
+    "end": 57.29,
+    "text": "Last item. Moving analytics to Postgres. I still need to confirm the hosting cost with finance before we decide."
+  },
+  {
+    "speaker": "Maya",
+    "start": 57.74,
+    "end": 63.12,
+    "text": "Okay, let's leave that open until next week. Daniel, please bring the cost estimate. Thanks, everyone."
+  }
+]

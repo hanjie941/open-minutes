@@ -1,0 +1,9 @@
+{
+  "$comment": "Terminology the transcription model reliably gets wrong for this team. Each rule maps one or more misheard spellings to the correct term. Matching is case-insensitive and whole-word by default.",
+  "rules": [
+    { "wrong": ["fern leaf", "fernleaf", "fern-leaf"], "right": "Fernleaf" },
+    { "wrong": ["post grass", "post gress", "postgress"], "right": "Postgres" },
+    { "wrong": ["a b test", "a-b test", "ab test"], "right": "A/B test" },
+    { "wrong": "Q A", "right": "QA", "case_sensitive": true }
+  ]
+}
