@@ -1,0 +1,26 @@
+{
+  "title": "Fernleaf weekly product sync (fictional demo meeting)",
+  "voices": {
+    "Maya": 60,
+    "Daniel": 3,
+    "Priya": 12
+  },
+  "gap_seconds": 0.45,
+  "lines": [
+    ["Maya", "Okay, let's get started. This is the weekly sync for the Fernleaf mobile app. We have three things today: the beta launch date, the onboarding redesign, and the analytics migration."],
+    ["Daniel", "Thanks. On the beta, QA signed off on build forty two yesterday. The only open issue is a crash on older Android tablets."],
+    ["Maya", "Do we know how many users that affects?"],
+    ["Daniel", "About two percent of the test group. I think we can ship a fix by Wednesday."],
+    ["Priya", "If the fix lands by Wednesday, I'd propose we launch the beta on Monday the fourteenth. Marketing needs at least three days for the announcement."],
+    ["Maya", "That works for me. So the decision is: the beta launches Monday, as long as the tablet fix is merged by Wednesday."],
+    ["Priya", "On onboarding, the new flow cuts sign up from seven steps to four. Early tests show completion going up, but the sample is small."],
+    ["Daniel", "We should run it as an A B test before we commit to it."],
+    ["Maya", "Agreed. Priya, can you set up the experiment and share results in two weeks?"],
+    ["Priya", "Yes, I'll own that."],
+    ["Daniel", "Last item. Moving analytics to Postgres. I still need to confirm the hosting cost with finance before we decide."],
+    ["Maya", "Okay, let's leave that open until next week. Daniel, please bring the cost estimate. Thanks, everyone."]
+  ],
+  "references": {
+    "Daniel": "Hi, this is a short voice sample so the transcription model can recognise how I sound."
+  }
+}
