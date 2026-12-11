@@ -1,0 +1,16 @@
+---
+description: Development conventions for the open-minutes codebase
+globs: src/**/*.py,tests/**/*.py,web/**/*.ts,web/**/*.tsx
+alwaysApply: false
+---
+
+# Developing open-minutes
+
+- Python package: `src/open_minutes`; run `pytest` and `ruff check src tests` after changes. Tests
+  never touch the network: inject fakes (see `tests/test_engine.py::FakeTranscriber`).
+- Keep `src/open_minutes/segments.py` / `glossary.py` and `web/src/lib/engine/` behaviourally
+  identical; update both test suites together.
+- Web: `cd web && npm run typecheck && npm test && npm run build`. Keys never leave the browser
+  except to the chosen provider; do not add server routes that see keys or audio.
+- Read `docs/design-decisions.md` before changing chunking, caching or speaker handling.
+- Use only fictional names and data in examples, fixtures and docs.

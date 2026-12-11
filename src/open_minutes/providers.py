@@ -26,7 +26,7 @@ GEMINI_TRANSCRIBE_MODEL = "gemini-2.5-flash"
 
 # USD per audio minute, used only for --dry-run estimates. Gemini bills audio by token;
 # this is a conservative per-minute approximation for flash models.
-USD_PER_MINUTE = {"openai": 0.006, "gemini": 0.002}
+USD_PER_MINUTE = {"openai": 0.006, "gemini": 0.0025}
 
 # A two-hour upload plus server-side transcription can legitimately run for many minutes.
 REQUEST_TIMEOUT_SECONDS = 3600.0
