@@ -81,7 +81,8 @@ def resolve_api_key(provider: str, explicit: str | None = None) -> str:
             return value
     names = " or ".join(API_KEY_ENV[provider])
     raise OpenMinutesError(
-        f"No {provider} API key. Set {names} (for example in a .env file) or pass --api-key."
+        f"No {provider} API key. Set {names} (for example in a .env file), pass --api-key, "
+        "or enter it under 'API keys' in the local UI."
     )
 
 

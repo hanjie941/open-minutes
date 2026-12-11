@@ -349,6 +349,8 @@ async function saveMinutes() {
   try {
     await api("PUT", meetingUrl("/minutes"), { minutes: $("minutes-edit").value });
     toast("Minutes saved (.md and .docx)");
+    $("minutes-edit").classList.add("hidden");
+    $("save-minutes").classList.add("hidden");
     await openMeeting(state.stem);
   } catch (e) { toast(e.message, true); }
 }
