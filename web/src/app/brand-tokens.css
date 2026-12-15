@@ -1,0 +1,93 @@
+/**
+ * mrjacklee.com brand tokens — zinc palette matching the portfolio frontend.
+ * Supports annual-planner (data-mode + data-scheme) and mindmap-ai (data-theme).
+ */
+
+:root {
+  --brand-font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --brand-font-mono: 'Geist Mono', ui-monospace, monospace;
+  --brand-text-xs: 12px;
+  --brand-text-sm: 14px;
+  --brand-text-base: 14px;
+  --brand-text-lg: 18px;
+  --brand-text-xl: 20px;
+  --brand-text-2xl: 24px;
+  --brand-text-3xl: 30px;
+  --brand-text-4xl: 36px;
+  --brand-tracking: -0.025em;
+  --brand-weight-normal: 400;
+  --brand-weight-medium: 500;
+  --brand-weight-semibold: 600;
+
+  --brand-radius-sm: 6px;
+  --brand-radius-md: 8px;
+  --brand-radius-lg: 12px;
+  --brand-radius-xl: 16px;
+  --brand-radius-2xl: 16px;
+  --brand-radius-full: 9999px;
+
+  --brand-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root,
+[data-mode='light'][data-scheme='default'],
+[data-theme='light'] {
+  --brand-bg: #ffffff;
+  --brand-bg-subtle: #fafafa;
+  --brand-bg-muted: #f4f4f5;
+  --brand-bg-elevated: #ffffff;
+  --brand-text: #18181b;
+  --brand-text-secondary: #52525b;
+  --brand-text-muted: #71717a;
+  --brand-border: #e4e4e7;
+  --brand-border-subtle: #f4f4f5;
+  --brand-hover: #f4f4f5;
+  --brand-accent: #18181b;
+  --brand-accent-hover: #27272a;
+  --brand-accent-contrast: #ffffff;
+  --brand-btn-primary-bg: #18181b;
+  --brand-btn-primary-fg: #ffffff;
+  --brand-btn-primary-hover: #27272a;
+  --brand-btn-secondary-bg: #f4f4f5;
+  --brand-btn-secondary-fg: #18181b;
+  --brand-btn-secondary-hover-bg: #18181b;
+  --brand-btn-secondary-hover-fg: #fafafa;
+  --brand-ring: rgba(228, 228, 231, 0.8);
+  --brand-shadow: rgba(0, 0, 0, 0.08);
+  --brand-selection: #e4e4e7;
+  --brand-canvas-bg: #fafafa;
+  --brand-canvas-dots: rgba(24, 24, 27, 0.06);
+  --brand-danger: #dc2626;
+  --brand-danger-bg: #fef2f2;
+}
+
+[data-mode='dark'][data-scheme='default'],
+[data-theme='dark'] {
+  --brand-bg: #09090b;
+  --brand-bg-subtle: #18181b;
+  --brand-bg-muted: #27272a;
+  --brand-bg-elevated: #18181b;
+  --brand-text: #fafafa;
+  --brand-text-secondary: #a1a1aa;
+  --brand-text-muted: #71717a;
+  --brand-border: #27272a;
+  --brand-border-subtle: #3f3f46;
+  --brand-hover: #27272a;
+  --brand-accent: #fafafa;
+  --brand-accent-hover: #e4e4e7;
+  --brand-accent-contrast: #18181b;
+  --brand-btn-primary-bg: #fafafa;
+  --brand-btn-primary-fg: #18181b;
+  --brand-btn-primary-hover: #e4e4e7;
+  --brand-btn-secondary-bg: #27272a;
+  --brand-btn-secondary-fg: #fafafa;
+  --brand-btn-secondary-hover-bg: #3f3f46;
+  --brand-btn-secondary-hover-fg: #fafafa;
+  --brand-ring: rgba(39, 39, 42, 0.8);
+  --brand-shadow: rgba(0, 0, 0, 0.4);
+  --brand-selection: #27272a;
+  --brand-canvas-bg: #09090b;
+  --brand-canvas-dots: rgba(255, 255, 255, 0.05);
+  --brand-danger: #f87171;
+  --brand-danger-bg: #450a0a;
+}
