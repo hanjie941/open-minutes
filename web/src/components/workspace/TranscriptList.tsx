@@ -16,12 +16,12 @@ export function TranscriptList({
   idPrefix: string;
 }) {
   return (
-    <ol className="divide-y divide-zinc-100">
+    <ol className="divide-y divide-line">
       {segments.map((s, i) => {
         const id = `${idPrefix}-${i}`;
         const playing = player.playingId === id;
         return (
-          <li key={id} className={cx("group flex gap-3 px-4 py-3 sm:px-5", playing && "bg-indigo-50/50")}>
+          <li key={id} className={cx("group flex gap-3 px-4 py-3 sm:px-5", playing && "bg-subtle")}>
             <button
               type="button"
               onClick={() => player.toggle(id, s.start, s.end)}
@@ -29,8 +29,8 @@ export function TranscriptList({
               className={cx(
                 "mt-0.5 grid size-7 shrink-0 place-items-center rounded-full ring-1 ring-inset transition-colors",
                 playing
-                  ? "bg-indigo-600 text-white ring-indigo-600"
-                  : "text-zinc-400 ring-zinc-200 hover:text-indigo-600 hover:ring-indigo-300",
+                  ? "bg-primary text-primary-fg ring-primary"
+                  : "text-fg-muted ring-line hover:text-fg hover:ring-fg-muted",
               )}
             >
               <PlayIcon playing={playing} />
@@ -38,11 +38,11 @@ export function TranscriptList({
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className={colorFor(s.speaker)}>{s.speaker}</Badge>
-                <span className="font-mono text-xs text-zinc-500">
+                <span className="font-mono text-xs text-fg-muted">
                   {formatTimestamp(s.start)} – {formatTimestamp(s.end)}
                 </span>
               </div>
-              <p className="mt-1 text-sm leading-relaxed text-zinc-800">{s.text}</p>
+              <p className="mt-1 text-sm leading-relaxed text-fg">{s.text}</p>
             </div>
           </li>
         );

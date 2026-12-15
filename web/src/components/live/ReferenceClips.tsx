@@ -40,20 +40,20 @@ export function ReferenceClips({ clips, onChange }: { clips: ReferenceClip[]; on
 
   return (
     <div>
-      <p className="text-sm text-zinc-600">
+      <p className="text-sm text-fg-secondary">
         Optional. Attach a short clip of a known voice and OpenAI labels that person by name directly. Up to {MAX_REFERENCES},{" "}
         {MIN_SECONDS}–{MAX_SECONDS} s each.
       </p>
       {clips.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2">
           {clips.map((c) => (
-            <li key={c.name} className="flex items-center gap-2 rounded-full bg-zinc-100 py-1 pr-1 pl-3 text-sm">
-              {c.name} <span className="text-xs text-zinc-500">{c.duration.toFixed(1)} s</span>
+            <li key={c.name} className="flex items-center gap-2 rounded-full bg-muted py-1 pr-1 pl-3 text-sm">
+              {c.name} <span className="text-xs text-fg-muted">{c.duration.toFixed(1)} s</span>
               <button
                 type="button"
                 onClick={() => onChange(clips.filter((x) => x !== c))}
                 aria-label={`Remove reference for ${c.name}`}
-                className="grid size-5 place-items-center rounded-full text-zinc-500 hover:bg-zinc-200 hover:text-zinc-900"
+                className="grid size-5 place-items-center rounded-full text-fg-muted hover:bg-line hover:text-fg"
               >
                 ×
               </button>
@@ -64,7 +64,7 @@ export function ReferenceClips({ clips, onChange }: { clips: ReferenceClip[]; on
       {clips.length < MAX_REFERENCES && (
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
           <div className="sm:w-40">
-            <label htmlFor={`${id}-name`} className="text-xs font-medium text-zinc-700">
+            <label htmlFor={`${id}-name`} className="text-xs font-medium text-fg-secondary">
               Name
             </label>
             <input
@@ -76,7 +76,7 @@ export function ReferenceClips({ clips, onChange }: { clips: ReferenceClip[]; on
             />
           </div>
           <div className="flex-1">
-            <label htmlFor={`${id}-file`} className="text-xs font-medium text-zinc-700">
+            <label htmlFor={`${id}-file`} className="text-xs font-medium text-fg-secondary">
               Voice clip
             </label>
             <input
@@ -85,7 +85,7 @@ export function ReferenceClips({ clips, onChange }: { clips: ReferenceClip[]; on
               type="file"
               accept="audio/*"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="mt-1 block w-full text-sm text-zinc-600 file:mr-3 file:rounded-md file:border-0 file:bg-zinc-100 file:px-3 file:py-2 file:text-sm file:font-medium file:text-zinc-800 hover:file:bg-zinc-200"
+              className="mt-1 block w-full text-sm text-fg-secondary file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-2 file:text-sm file:font-medium file:text-fg hover:file:bg-line"
             />
           </div>
           <Button onClick={add} disabled={!file || !name.trim() || busy}>
@@ -94,7 +94,7 @@ export function ReferenceClips({ clips, onChange }: { clips: ReferenceClip[]; on
         </div>
       )}
       {error && (
-        <p className="mt-2 text-xs text-red-700" role="alert">
+        <p className="mt-2 text-xs text-danger" role="alert">
           {error}
         </p>
       )}

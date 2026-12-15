@@ -127,8 +127,8 @@ export function MinutesStep({
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-1">
           <Card className="space-y-4 p-5">
-            <h3 className="text-sm font-semibold text-zinc-900">Model</h3>
-            <div className="grid grid-cols-3 gap-1 rounded-lg bg-zinc-100 p-1" role="radiogroup" aria-label="Minutes provider">
+            <h3 className="text-sm font-semibold text-fg">Model</h3>
+            <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1" role="radiogroup" aria-label="Minutes provider">
               {MINUTES_PROVIDERS.map((p) => (
                 <button
                   key={p.id}
@@ -141,7 +141,7 @@ export function MinutesStep({
                   }}
                   className={cx(
                     "rounded-md px-2 py-1.5 text-xs font-medium transition-colors",
-                    provider === p.id ? "bg-white text-zinc-900 shadow-sm" : "text-zinc-600 hover:text-zinc-900",
+                    provider === p.id ? "bg-surface text-fg shadow-sm" : "text-fg-secondary hover:text-fg",
                   )}
                 >
                   {p.label.replace("Google ", "")}
@@ -169,7 +169,7 @@ export function MinutesStep({
               </Button>
             ) : (
               <div className="space-y-3">
-                <p className="text-xs text-zinc-600">Add a {providerLabel} key to {mode === "demo" ? "regenerate live" : "generate"}.</p>
+                <p className="text-xs text-fg-secondary">Add a {providerLabel} key to {mode === "demo" ? "regenerate live" : "generate"}.</p>
                 <KeysPanel only={[provider]} compact />
               </div>
             )}
@@ -179,14 +179,14 @@ export function MinutesStep({
               </Button>
             )}
             {error && (
-              <p className="rounded-lg bg-red-50 p-3 text-xs text-red-800 ring-1 ring-red-200" role="alert">
+              <p className="rounded-lg bg-danger-bg p-3 text-xs text-danger ring-1 ring-danger/30" role="alert">
                 {error}
               </p>
             )}
           </Card>
 
           <Card className="p-5">
-            <h3 className="text-sm font-semibold text-zinc-900">Inputs</h3>
+            <h3 className="text-sm font-semibold text-fg">Inputs</h3>
             <div className="mt-4 space-y-4">
               <Field label="Meeting title" htmlFor={`${id}-title`} hint="Fills {{title}} in the template.">
                 <input id={`${id}-title`} value={title} onChange={(e) => onTitle(e.target.value)} className={inputClass} />
@@ -212,10 +212,10 @@ export function MinutesStep({
                 />
               </Field>
               <details className="group text-sm">
-                <summary className="cursor-pointer text-xs font-medium text-indigo-700 hover:text-indigo-600">
+                <summary className="cursor-pointer text-xs font-medium text-fg-secondary underline decoration-line underline-offset-2 hover:text-fg hover:decoration-fg">
                   View the exact prompt sent to the model
                 </summary>
-                <pre className="mt-2 max-h-80 overflow-auto rounded-lg bg-zinc-900 p-3 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-zinc-100">
+                <pre className="mt-2 max-h-80 overflow-auto rounded-lg bg-zinc-900 p-3 font-mono ring-1 ring-line dark:bg-zinc-950 text-[11px] leading-relaxed whitespace-pre-wrap text-zinc-100">
                   {`--- system ---\n${systemPrompt}\n--- user ---\n${userMessage}`}
                 </pre>
               </details>
@@ -225,22 +225,22 @@ export function MinutesStep({
 
         <div className="lg:col-span-2">
           <Card className="overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 bg-zinc-50/80 px-5 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-subtle px-5 py-3">
               <div className="flex items-center gap-2">
                 {minutes ? (
                   <Badge
                     className={
                       minutes.origin === "sample"
-                        ? "bg-zinc-100 text-zinc-700 ring-zinc-200"
-                        : "bg-indigo-50 text-indigo-700 ring-indigo-200"
+                        ? "bg-muted text-fg-secondary ring-line"
+                        : "bg-primary text-primary-fg ring-primary"
                     }
                   >
                     {minutes.label}
                   </Badge>
                 ) : (
-                  <span className="text-xs text-zinc-500">No minutes yet</span>
+                  <span className="text-xs text-fg-muted">No minutes yet</span>
                 )}
-                {stale && <span className="text-xs text-amber-700">Inputs changed since generation</span>}
+                {stale && <span className="text-xs text-amber-700 dark:text-amber-400">Inputs changed since generation</span>}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <Button size="sm" onClick={exports.markdown} disabled={!minutes}>
@@ -264,7 +264,7 @@ export function MinutesStep({
               {minutes ? (
                 <MinutesView markdown={minutes.markdown} />
               ) : (
-                <div className="py-16 text-center text-sm text-zinc-500">
+                <div className="py-16 text-center text-sm text-fg-muted">
                   {busy ? "Writing minutes…" : "Choose a model and generate to see the minutes here."}
                 </div>
               )}

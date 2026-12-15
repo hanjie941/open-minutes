@@ -32,6 +32,13 @@ Requires Node 20.9 or newer.
 | `src/lib/audio/` | Duration probe, 16 kHz mono resample and WAV encoder for chunked uploads |
 | `src/components/workspace/` | Four-step workspace shared by the demo and live modes |
 | `src/demo/` | Demo fixtures copied from `examples/demo` |
+| `src/app/brand-tokens.css` | Shared mrjacklee.com brand tokens (zinc palette, light and dark), copied verbatim from the private monorepo |
+
+Styling follows mrjacklee.com: Geist and Geist Mono, the zinc palette, rounded cards and pill buttons. `globals.css`
+maps the brand tokens to semantic Tailwind colours (`bg-page`, `bg-surface`, `text-fg`, `border-line`, `bg-primary`,
+and so on), so components switch between light and dark through `data-theme` on `<html>` without per-class `dark:`
+variants. The theme follows the system setting until the visitor uses the header toggle. To pick up changes to the
+shared tokens, replace `brand-tokens.css` with the new copy.
 
 `src/lib/resources.generated.ts` and `src/demo/content.generated.ts` mirror the Python package's prompt and template
 and the demo assets. After changing any of those files, regenerate them with:
