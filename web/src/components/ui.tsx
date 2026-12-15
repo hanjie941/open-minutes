@@ -7,10 +7,10 @@ export function cx(...classes: (string | false | null | undefined)[]): string {
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-indigo-600 text-white shadow-sm hover:bg-indigo-500 focus-visible:outline-indigo-600 disabled:bg-indigo-300",
-  secondary: "bg-white text-zinc-800 ring-1 ring-inset ring-zinc-300 shadow-sm hover:bg-zinc-50 disabled:text-zinc-400",
-  ghost: "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 disabled:text-zinc-300",
-  danger: "bg-white text-red-700 ring-1 ring-inset ring-red-200 hover:bg-red-50",
+  primary: "bg-primary text-primary-fg enabled:hover:bg-primary-hover disabled:opacity-40",
+  secondary: "bg-secondary text-secondary-fg enabled:hover:bg-secondary-hover enabled:hover:text-secondary-hover-fg disabled:opacity-50",
+  ghost: "text-fg-secondary enabled:hover:bg-hover enabled:hover:text-fg disabled:opacity-40",
+  danger: "text-danger ring-1 ring-inset ring-danger/30 enabled:hover:bg-danger-bg disabled:opacity-40",
 };
 
 export function Button({
@@ -23,7 +23,7 @@ export function Button({
     <button
       type="button"
       className={cx(
-        "inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed",
+        "inline-flex items-center justify-center gap-1.5 rounded-full font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg disabled:cursor-not-allowed",
         size === "sm" && "px-2.5 py-1.5 text-xs",
         size === "md" && "px-3.5 py-2 text-sm",
         size === "lg" && "px-5 py-2.5 text-base",
@@ -36,12 +36,12 @@ export function Button({
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cx("rounded-xl border border-zinc-200 bg-white shadow-sm", className)}>{children}</div>;
+  return <div className={cx("rounded-2xl border border-line bg-surface", className)}>{children}</div>;
 }
 
 export function Badge({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <span className={cx("inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset", className)}>
+    <span className={cx("inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset", className)}>
       {children}
     </span>
   );
@@ -49,9 +49,9 @@ export function Badge({ className, children }: { className?: string; children: R
 
 export function Stat({ value, label, hint }: { value: ReactNode; label: string; hint?: string }) {
   return (
-    <div className="rounded-lg border border-zinc-200 bg-white px-4 py-3" title={hint}>
-      <div className="text-xl font-semibold tabular-nums text-zinc-900">{value}</div>
-      <div className="mt-0.5 text-xs text-zinc-500">{label}</div>
+    <div className="rounded-2xl border border-line bg-surface px-4 py-3" title={hint}>
+      <div className="font-mono text-xl font-semibold tabular-nums text-fg">{value}</div>
+      <div className="mt-0.5 text-xs text-fg-muted">{label}</div>
     </div>
   );
 }
@@ -60,8 +60,8 @@ export function StepHeader({ title, description, actions }: { title: string; des
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 className="text-lg font-semibold text-zinc-900">{title}</h2>
-        <p className="mt-1 max-w-2xl text-sm text-zinc-600">{description}</p>
+        <h2 className="text-lg font-semibold text-fg">{title}</h2>
+        <p className="mt-1 max-w-2xl text-sm text-fg-secondary">{description}</p>
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
@@ -71,17 +71,19 @@ export function StepHeader({ title, description, actions }: { title: string; des
 export function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: ReactNode; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-zinc-800">
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-fg">
         {label}
       </label>
       <div className="mt-1.5">{children}</div>
-      {hint && <p className="mt-1 text-xs text-zinc-500">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-fg-muted">{hint}</p>}
     </div>
   );
 }
 
 export const inputClass =
-  "block w-full rounded-lg border-0 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm ring-1 ring-inset ring-zinc-300 placeholder:text-zinc-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600";
+  "block w-full rounded-lg border-0 bg-page px-3 py-2 text-sm text-fg ring-1 ring-inset ring-line placeholder:text-fg-muted focus:ring-2 focus:ring-inset focus:ring-fg focus:outline-none";
+
+export const checkboxClass = "size-4 rounded accent-primary";
 
 export const textareaClass = cx(inputClass, "font-mono text-[13px] leading-relaxed");
 

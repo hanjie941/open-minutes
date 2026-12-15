@@ -49,12 +49,12 @@ export function SpeakersStep({
         }
       />
       {referenceNames.length > 0 && (
-        <p className="mb-4 text-sm text-zinc-600">
-          Already identified from voice references: <strong className="font-medium text-zinc-900">{referenceNames.join(", ")}</strong>
+        <p className="mb-4 text-sm text-fg-secondary">
+          Already identified from voice references: <strong className="font-medium text-fg">{referenceNames.join(", ")}</strong>
         </p>
       )}
       {labels.length === 0 ? (
-        <Card className="p-6 text-sm text-zinc-600">Every speaker is already named. Nothing to do here.</Card>
+        <Card className="p-6 text-sm text-fg-secondary">Every speaker is already named. Nothing to do here.</Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {labels.map((label, i) => {
@@ -63,14 +63,14 @@ export function SpeakersStep({
             const playing = player.playingId === id;
             const inputId = `${listId}-${i}`;
             return (
-              <Card key={label} className={cx("flex flex-col p-5 transition-shadow", playing && "ring-2 ring-indigo-500")}>
+              <Card key={label} className={cx("flex flex-col p-5 transition-shadow", playing && "ring-2 ring-fg")}>
                 <div className="flex items-center justify-between gap-2">
                   <Badge className={cx(colorFor(label), "text-sm")}>Speaker {label}</Badge>
-                  <span className="text-xs text-zinc-500">{formatTalkTime(talk.get(label) ?? 0)} talk time</span>
+                  <span className="text-xs text-fg-muted">{formatTalkTime(talk.get(label) ?? 0)} talk time</span>
                 </div>
                 {clip && (
                   <>
-                    <blockquote className="mt-4 flex-1 border-l-2 border-zinc-200 pl-3 text-sm leading-relaxed text-zinc-700">
+                    <blockquote className="mt-4 flex-1 border-l-2 border-line pl-3 text-sm leading-relaxed text-fg-secondary">
                       &ldquo;{clip.quote}&rdquo;
                     </blockquote>
                     <div className="mt-4 flex items-center gap-3">
@@ -82,14 +82,14 @@ export function SpeakersStep({
                       >
                         <PlayIcon playing={playing} /> {playing ? "Stop" : "Play clip"}
                       </Button>
-                      <span className="font-mono text-xs text-zinc-500">
+                      <span className="font-mono text-xs text-fg-muted">
                         [{formatTimestamp(clip.start)}] – [{formatTimestamp(clip.end)}]
                       </span>
                     </div>
                   </>
                 )}
-                <div className="mt-4 border-t border-zinc-100 pt-4">
-                  <label htmlFor={inputId} className="text-xs font-medium text-zinc-700">
+                <div className="mt-4 border-t border-line pt-4">
+                  <label htmlFor={inputId} className="text-xs font-medium text-fg-secondary">
                     Who is speaker {label}?
                   </label>
                   <input
@@ -113,10 +113,10 @@ export function SpeakersStep({
                             className={cx(
                               "rounded-full px-2.5 py-0.5 text-xs ring-1 ring-inset transition-colors",
                               active
-                                ? "bg-indigo-600 text-white ring-indigo-600"
+                                ? "bg-primary text-primary-fg ring-primary"
                                 : used.has(name)
-                                  ? "text-zinc-400 ring-zinc-200 hover:text-zinc-700"
-                                  : "text-zinc-700 ring-zinc-300 hover:bg-zinc-50",
+                                  ? "text-fg-muted ring-line hover:text-fg-secondary"
+                                  : "text-fg-secondary ring-line hover:bg-hover hover:text-fg",
                             )}
                           >
                             {name}
