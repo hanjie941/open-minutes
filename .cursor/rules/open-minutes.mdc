@@ -1,0 +1,20 @@
+---
+description: How to use the open-minutes CLI for transcription and meeting minutes, and the rules minutes must follow
+alwaysApply: true
+---
+
+# open-minutes
+
+This repository is the `open-minutes` BYOK meeting-minutes tool. When the user asks to
+transcribe a recording or write minutes, use the CLI as described in `AGENTS.md` (or the
+`/transcribe` and `/minutes` commands).
+
+- Always dry-run (`open-minutes transcribe ... --dry-run`) and get explicit cost approval before
+  any paid transcription. Never use `--ignore-cache` unless asked.
+- Speaker names come from the user listening to `open-minutes extract-clips --json` clips. Never
+  infer names from what is said; voice-match suggestions are hints only.
+- Write minutes with your own model from `open-minutes prompt <stem> --profile <p>`; its
+  `<system>` block is binding: `[TO BE CONFIRMED]` for unknown metadata, `*(inferred)*` for
+  inferences, `[HH:MM:SS]` citations, decisions separate from discussion, owned and verifiable
+  actions, no footer or model credit.
+- Never print, log or commit API keys, recordings, profiles or real names.

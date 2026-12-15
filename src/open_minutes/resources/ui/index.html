@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>open-minutes · local</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◷</span> open-minutes <span class="badge">local</span></div>
+    <div class="profile-picker">
+      <label for="profile-select">Profile</label>
+      <select id="profile-select"></select>
+      <button id="new-profile" class="ghost">+ New</button>
+    </div>
+    <button id="keys-toggle" class="ghost">API keys</button>
+  </header>
+
+  <section id="keys-panel" class="panel hidden" aria-label="API keys">
+    <p class="muted">Keys stay in this browser tab and are sent only to your own local server, which forwards
+      them to the provider for the job you start. Keys found in your environment / <code>.env</code> are used automatically.</p>
+    <div class="keys-grid">
+      <label>OpenAI <input type="password" id="key-openai" autocomplete="off" placeholder="sk-..."></label>
+      <label>Anthropic <input type="password" id="key-anthropic" autocomplete="off" placeholder="sk-ant-..."></label>
+      <label>Gemini <input type="password" id="key-gemini" autocomplete="off" placeholder="AIza..."></label>
+    </div>
+    <div class="row"><span id="env-keys" class="muted"></span><button id="forget-keys" class="ghost">Forget keys</button></div>
+  </section>
+
+  <main id="main">
+    <div id="empty" class="panel hidden">
+      <h2>Welcome</h2>
+      <p>Create a profile to hold one team's context, glossary, voice clips and meetings.</p>
+      <button id="create-demo" class="primary">Create a profile</button>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="meetings" class="active">Meetings</button>
+      <button data-tab="profile">Profile settings</button>
+    </nav>
+
+    <section id="tab-meetings" class="tab">
+      <div class="grid2">
+        <div class="panel">
+          <h3>1 · Recordings</h3>
+          <p class="muted">Upload a recording (or drop files into <code id="rec-folder"></code>). Nothing is sent to an API until you approve the estimate.</p>
+          <label class="upload"><input type="file" id="upload" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.webm,.ogg,.flac,.aac"> Upload recording</label>
+          <div class="row compact">
+            <label>Provider <select id="asr-provider"><option value="openai">OpenAI · gpt-4o-transcribe-diarize</option><option value="gemini">Gemini · 2.5 Flash</option></select></label>
+            <label>Voice refs <input id="speaker-refs" placeholder="optional, e.g. Alex,Sam"></label>
+          </div>
+          <ul id="recordings" class="list"></ul>
+          <div id="estimate" class="estimate hidden"></div>
+          <pre id="job-log" class="log hidden"></pre>
+        </div>
+        <div class="panel">
+          <h3>Meetings</h3>
+          <ul id="meetings" class="list"></ul>
+        </div>
+      </div>
+
+      <div id="meeting" class="hidden">
+        <div class="panel">
+          <div class="row spread">
+            <h2 id="meeting-title"></h2>
+            <div class="stats" id="meeting-stats"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row spread">
+            <h3>2 · Name the speakers</h3>
+            <span id="emb-hint" class="muted small"></span>
+          </div>
+          <p class="muted">Play each clip, type who it is, then apply. Re-rendering uses the cached transcript, so it is free.</p>
+          <datalist id="names"></datalist>
+          <div id="clips" class="clips"></div>
+          <div class="row">
+            <button id="apply-names" class="primary">Apply names (free re-render)</button>
+            <a id="dl-map" class="ghost button" href="#">speaker-map.json</a>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="panel">
+            <div class="row spread"><h3>Transcript</h3><a id="dl-transcript" class="ghost button" href="#">Download .txt</a></div>
+            <pre id="transcript" class="doc"></pre>
+          </div>
+          <div class="panel">
+            <div class="row spread"><h3>3 · Glossary repairs</h3><a id="dl-repair" class="ghost button" href="#">Download log</a></div>
+            <pre id="repair-log" class="doc"></pre>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row spread">
+            <h3>4 · Minutes</h3>
+            <div class="row compact">
+              <select id="llm-provider"><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Gemini</option></select>
+              <input id="llm-model" placeholder="model">
+              <button id="generate" class="primary">Generate minutes</button>
+              <button id="copy-prompt" class="ghost" title="Paste into Cursor, Claude Code or Codex instead of paying for an API call">Copy prompt for AI IDE</button>
+            </div>
+          </div>
+          <div class="row compact">
+            <a id="dl-md" class="ghost button" href="#">Download .md</a>
+            <a id="dl-docx" class="ghost button" href="#">Download .docx</a>
+            <button id="toggle-edit" class="ghost">Edit / paste Markdown</button>
+          </div>
+          <textarea id="minutes-edit" class="hidden" rows="18" placeholder="Paste minutes produced by your AI IDE here, then Save."></textarea>
+          <button id="save-minutes" class="primary hidden">Save minutes</button>
+          <article id="minutes" class="minutes"></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-profile" class="tab hidden">
+      <div class="panel">
+        <p class="muted">Profile folder: <code id="profile-root"></code></p>
+        <div class="grid2">
+          <label class="block">context.md <span class="muted small">terminology, cast, background</span>
+            <textarea id="f-context" rows="16"></textarea>
+            <button data-save="context" class="primary">Save context</button>
+          </label>
+          <label class="block"><span id="glossary-name">glossary.json</span> <span class="muted small">wrong → right rules</span>
+            <textarea id="f-glossary" rows="16" spellcheck="false"></textarea>
+            <button data-save="glossary" class="primary">Save glossary</button>
+          </label>
+        </div>
+        <label class="block">template.md <span id="template-note" class="muted small"></span>
+          <textarea id="f-template" rows="16"></textarea>
+          <button data-save="template" class="primary">Save template</button>
+        </label>
+        <h3>Speaker library</h3>
+        <ul id="speakers" class="list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

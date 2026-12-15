@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900 antialiased;
+}
+
+/* Rendered minutes. Kept hand-written so the docx export and the screen look alike. */
+.minutes {
+  @apply text-[15px] leading-relaxed text-zinc-800;
+}
+.minutes h1 {
+  @apply mb-4 text-2xl font-semibold tracking-tight text-zinc-900;
+}
+.minutes h2 {
+  @apply mt-8 mb-3 border-b border-zinc-200 pb-1.5 text-lg font-semibold text-zinc-900;
+}
+.minutes h3 {
+  @apply mt-5 mb-2 text-base font-semibold text-zinc-900;
+}
+.minutes p {
+  @apply my-3;
+}
+.minutes ul {
+  @apply my-3 list-disc space-y-1.5 pl-6;
+}
+.minutes ol {
+  @apply my-3 list-decimal space-y-1.5 pl-6;
+}
+.minutes li::marker {
+  @apply text-zinc-400;
+}
+.minutes table {
+  @apply my-4 w-full border-collapse overflow-hidden text-sm;
+}
+.minutes thead th {
+  @apply border border-zinc-200 bg-indigo-50 px-3 py-2 text-left font-semibold text-zinc-900;
+}
+.minutes td {
+  @apply border border-zinc-200 px-3 py-2 align-top;
+}
+.minutes code {
+  @apply rounded bg-zinc-100 px-1 py-0.5 font-mono text-[13px];
+}
+.minutes em {
+  @apply text-zinc-500;
+}
+.minutes hr {
+  @apply my-6 border-zinc-200;
+}
+.minutes .tbc {
+  @apply font-bold whitespace-nowrap text-red-700;
+}

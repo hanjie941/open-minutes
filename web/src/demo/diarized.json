@@ -1,0 +1,139 @@
+{
+  "task": "transcribe",
+  "duration": 63.57,
+  "text": "Okay, let's get started. This is the weekly sync for the fern leaf mobile app. We have three things today: the beta launch date, the onboarding redesign, and the analytics migration. Thanks. On the beta, Q A signed off on build 42 yesterday. The only open issue is a crash on older Android tablets. Do we know how many users that affects? About two percent of the test group. I think we can ship a fix by Wednesday. If the fix lands by Wednesday, I'd propose we launch the beta on Monday the fourteenth. Marketing needs at least three days for the announcement. That works for me. So the decision is: the beta launches Monday, as long as the tablet fix is merged by Wednesday. On onboarding, the new flow cuts sign up from seven steps to four. Early tests show completion going up, but the sample is small. We should run it as an a b test before we commit to it. Yeah. Agreed. Um um um um um um um um um um Priya, can you set up the experiment and share results in two weeks? Yes, I'll own that. Last item. Moving analytics to post grass. I still need to confirm the hosting cost with finance before we decide. Okay, let's leave that open until next week. Daniel, please bring the cost estimate. Thanks, everyone.",
+  "segments": [
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_0",
+      "speaker": "A",
+      "start": 0.0,
+      "end": 1.27,
+      "text": "Okay, let's get started."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_1",
+      "speaker": "A",
+      "start": 1.57,
+      "end": 9.65,
+      "text": "This is the weekly sync for the fern leaf mobile app. We have three things today: the beta launch date, the onboarding redesign, and the analytics migration."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_2",
+      "speaker": "B",
+      "start": 10.1,
+      "end": 16.18,
+      "text": "Thanks. On the beta, Q A signed off on build 42 yesterday. The only open issue is a crash on older Android tablets."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_3",
+      "speaker": "A",
+      "start": 16.63,
+      "end": 18.51,
+      "text": "Do we know how many users that affects?"
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_4",
+      "speaker": "B",
+      "start": 18.96,
+      "end": 22.17,
+      "text": "About two percent of the test group. I think we can ship a fix by Wednesday."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_5",
+      "speaker": "C",
+      "start": 22.62,
+      "end": 26.44,
+      "text": "If the fix lands by Wednesday, I'd propose we launch the beta on Monday the fourteenth."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_6",
+      "speaker": "C",
+      "start": 26.74,
+      "end": 28.98,
+      "text": "Marketing needs at least three days for the announcement."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_7",
+      "speaker": "A",
+      "start": 29.43,
+      "end": 36.29,
+      "text": "That works for me. So the decision is: the beta launches Monday, as long as the tablet fix is merged by Wednesday."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_8",
+      "speaker": "C",
+      "start": 36.74,
+      "end": 43.0,
+      "text": "On onboarding, the new flow cuts sign up from seven steps to four. Early tests show completion going up, but the sample is small."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_9",
+      "speaker": "B",
+      "start": 43.45,
+      "end": 45.67,
+      "text": "We should run it as an a b test before we commit to it."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_10",
+      "speaker": "D",
+      "start": 45.72,
+      "end": 46.05,
+      "text": "Yeah."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_11",
+      "speaker": "A",
+      "start": 46.12,
+      "end": 50.17,
+      "text": "Agreed. Um um um um um um um um um um Priya, can you set up the experiment and share results in two weeks?"
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_12",
+      "speaker": "C",
+      "start": 50.62,
+      "end": 51.66,
+      "text": "Yes, I'll own that."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_13",
+      "speaker": "B",
+      "start": 52.11,
+      "end": 52.56,
+      "text": "Last item."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_14",
+      "speaker": "B",
+      "start": 52.86,
+      "end": 57.29,
+      "text": "Moving analytics to post grass. I still need to confirm the hosting cost with finance before we decide."
+    },
+    {
+      "type": "transcript.text.segment",
+      "id": "seg_15",
+      "speaker": "A",
+      "start": 57.74,
+      "end": 63.12,
+      "text": "Okay, let's leave that open until next week. Daniel, please bring the cost estimate. Thanks, everyone."
+    }
+  ],
+  "usage": {
+    "type": "duration",
+    "seconds": 64
+  }
+}
