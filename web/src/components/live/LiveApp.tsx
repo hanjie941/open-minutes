@@ -38,11 +38,11 @@ function formatCost(usd: number): string {
 function SectionCard({ n, title, children, done }: { n: number; title: string; children: React.ReactNode; done?: boolean }) {
   return (
     <Card className="p-5 sm:p-6">
-      <h2 className="flex items-center gap-3 text-base font-semibold text-zinc-900">
+      <h2 className="flex items-center gap-3 text-base font-semibold text-fg">
         <span
           className={cx(
             "grid size-6 place-items-center rounded-full text-xs font-semibold",
-            done ? "bg-emerald-100 text-emerald-700" : "bg-indigo-600 text-white",
+            done ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400" : "bg-primary text-primary-fg",
           )}
         >
           {done ? "✓" : n}
@@ -172,8 +172,8 @@ export function LiveApp() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">Use your own key</h1>
-      <p className="mt-2 text-zinc-600">
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">Use your own key</h1>
+      <p className="mt-2 text-fg-secondary">
         Transcribe a recording with your own provider account, then name speakers, repair terminology and write minutes. Nothing
         is uploaded to this site.
       </p>
@@ -198,27 +198,27 @@ export function LiveApp() {
             }}
             className={cx(
               "flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors",
-              dragging ? "border-indigo-500 bg-indigo-50" : "border-zinc-300 hover:border-indigo-400 hover:bg-zinc-50",
+              dragging ? "border-fg bg-subtle" : "border-line hover:border-fg-muted hover:bg-subtle",
             )}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-8 text-zinc-400" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-8 text-fg-muted" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
             </svg>
             {file ? (
               <span className="mt-3 text-sm">
-                <span className="font-medium text-zinc-900">{file.name}</span>
-                <span className="text-zinc-500">
+                <span className="font-medium text-fg">{file.name}</span>
+                <span className="text-fg-muted">
                   {" "}
                   · {formatBytes(file.size)}
                   {duration ? ` · ${formatTimestamp(duration)}` : probeError ? "" : " · reading…"}
                 </span>
               </span>
             ) : (
-              <span className="mt-3 text-sm text-zinc-600">
-                <span className="font-medium text-indigo-700">Choose a file</span> or drag it here
+              <span className="mt-3 text-sm text-fg-secondary">
+                <span className="font-medium text-fg underline underline-offset-2">Choose a file</span> or drag it here
               </span>
             )}
-            <span className="mt-1 text-xs text-zinc-500">MP3, M4A, WAV, WebM, OGG, FLAC or MP4. Processed locally.</span>
+            <span className="mt-1 text-xs text-fg-muted">MP3, M4A, WAV, WebM, OGG, FLAC or MP4. Processed locally.</span>
             <input
               id={`${id}-file`}
               type="file"
@@ -228,7 +228,7 @@ export function LiveApp() {
             />
           </label>
           {probeError && (
-            <p className="mt-2 text-sm text-red-700" role="alert">
+            <p className="mt-2 text-sm text-danger" role="alert">
               {probeError}
             </p>
           )}
@@ -237,14 +237,14 @@ export function LiveApp() {
         <SectionCard n={3} title="Transcription">
           <div className="grid gap-4 sm:grid-cols-2">
             <fieldset>
-              <legend className="text-sm font-medium text-zinc-800">Provider</legend>
-              <div className="mt-1.5 grid grid-cols-2 gap-1 rounded-lg bg-zinc-100 p-1">
+              <legend className="text-sm font-medium text-fg">Provider</legend>
+              <div className="mt-1.5 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
                 {(Object.keys(PROVIDER_LABELS) as TranscribeProvider[]).map((p) => (
                   <label
                     key={p}
                     className={cx(
-                      "cursor-pointer rounded-md px-2 py-1.5 text-center text-sm font-medium transition-colors has-focus-visible:outline-2 has-focus-visible:outline-indigo-600",
-                      provider === p ? "bg-white text-zinc-900 shadow-sm" : "text-zinc-600 hover:text-zinc-900",
+                      "cursor-pointer rounded-md px-2 py-1.5 text-center text-sm font-medium transition-colors has-focus-visible:outline-2 has-focus-visible:outline-fg",
+                      provider === p ? "bg-surface text-fg shadow-sm" : "text-fg-secondary hover:text-fg",
                     )}
                   >
                     <input
@@ -271,14 +271,14 @@ export function LiveApp() {
             </Field>
           </div>
           {provider === "openai" ? (
-            <div className="mt-5 border-t border-zinc-100 pt-5">
-              <h3 className="text-sm font-medium text-zinc-800">Known voices</h3>
+            <div className="mt-5 border-t border-line pt-5">
+              <h3 className="text-sm font-medium text-fg">Known voices</h3>
               <div className="mt-1">
                 <ReferenceClips clips={references} onChange={setReferences} />
               </div>
             </div>
           ) : (
-            <p className="mt-4 text-xs text-zinc-500">
+            <p className="mt-4 text-xs text-fg-muted">
               Gemini labels speakers A, B, C… in order of first appearance; you name them in the next step.
             </p>
           )}
@@ -286,28 +286,28 @@ export function LiveApp() {
 
         <SectionCard n={4} title="Review and transcribe">
           {!plan ? (
-            <p className="text-sm text-zinc-500">Add a recording to see the plan and cost estimate before anything is sent.</p>
+            <p className="text-sm text-fg-muted">Add a recording to see the plan and cost estimate before anything is sent.</p>
           ) : (
             <div>
               <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-4">
                 <div>
-                  <dt className="text-xs text-zinc-500">Duration</dt>
+                  <dt className="text-xs text-fg-muted">Duration</dt>
                   <dd className="font-medium tabular-nums">{formatTimestamp(duration!)}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-zinc-500">Requests</dt>
+                  <dt className="text-xs text-fg-muted">Requests</dt>
                   <dd className="font-medium">{plan.parts.length === 1 ? "1 request" : `${plan.parts.length} parts`}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-zinc-500">Provider</dt>
+                  <dt className="text-xs text-fg-muted">Provider</dt>
                   <dd className="font-medium">{PROVIDER_LABELS[provider]}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-zinc-500">Estimated cost</dt>
+                  <dt className="text-xs text-fg-muted">Estimated cost</dt>
                   <dd className="font-medium tabular-nums">≈ {formatCost(plan.estimatedCost)}</dd>
                 </div>
               </dl>
-              <p className="mt-3 text-xs text-zinc-500">
+              <p className="mt-3 text-xs text-fg-muted">
                 File {plan.reason}.{" "}
                 {provider === "openai"
                   ? "Priced at $0.006 per audio minute."
@@ -315,32 +315,32 @@ export function LiveApp() {
               </p>
 
               {progress.length > 0 && (
-                <ol className="mt-4 divide-y divide-zinc-100 rounded-lg ring-1 ring-zinc-200" aria-live="polite">
+                <ol className="mt-4 divide-y divide-line rounded-lg ring-1 ring-line" aria-live="polite">
                   {preparing && (
-                    <li className="flex items-center gap-2 px-3 py-2 text-sm text-zinc-600">
-                      <Spinner className="text-indigo-600" /> Decoding and resampling audio in your browser…
+                    <li className="flex items-center gap-2 px-3 py-2 text-sm text-fg-secondary">
+                      <Spinner className="text-fg" /> Decoding and resampling audio in your browser…
                     </li>
                   )}
                   {progress.map((p) => (
                     <li key={p.index} className="flex items-start gap-3 px-3 py-2 text-sm">
                       <span className="mt-0.5 w-4 shrink-0">
                         {p.state === "uploading" ? (
-                          <Spinner className="text-indigo-600" />
+                          <Spinner className="text-fg" />
                         ) : p.state === "done" ? (
-                          <span className="text-emerald-600">✓</span>
+                          <span className="text-emerald-600 dark:text-emerald-400">✓</span>
                         ) : p.state === "error" ? (
-                          <span className="text-red-600">!</span>
+                          <span className="text-danger">!</span>
                         ) : p.state === "retrying" ? (
-                          <span className="text-amber-600">↻</span>
+                          <span className="text-amber-600 dark:text-amber-400">↻</span>
                         ) : (
-                          <span className="text-zinc-300">•</span>
+                          <span className="text-line">•</span>
                         )}
                       </span>
                       <span className="w-14 shrink-0 font-medium">Part {p.index}</span>
-                      <span className="w-40 shrink-0 font-mono text-xs leading-5 text-zinc-500">
+                      <span className="w-40 shrink-0 font-mono text-xs leading-5 text-fg-muted">
                         {formatTimestamp(p.start)} – {formatTimestamp(p.start + p.length)}
                       </span>
-                      <span className={cx("min-w-0 flex-1 text-xs leading-5", p.state === "error" ? "text-red-700" : "text-zinc-500")}>
+                      <span className={cx("min-w-0 flex-1 text-xs leading-5", p.state === "error" ? "text-danger" : "text-fg-muted")}>
                         {p.message ?? p.state}
                       </span>
                     </li>
@@ -349,7 +349,7 @@ export function LiveApp() {
               )}
 
               {error && (
-                <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200" role="alert">
+                <p className="mt-4 rounded-lg bg-danger-bg p-3 text-sm text-danger ring-1 ring-danger/30" role="alert">
                   {error}
                 </p>
               )}
@@ -369,7 +369,7 @@ export function LiveApp() {
                     Cancel
                   </Button>
                 )}
-                {!key && <span className="text-sm text-zinc-500">Add your {PROVIDER_LABELS[provider]} key above first.</span>}
+                {!key && <span className="text-sm text-fg-muted">Add your {PROVIDER_LABELS[provider]} key above first.</span>}
               </div>
             </div>
           )}

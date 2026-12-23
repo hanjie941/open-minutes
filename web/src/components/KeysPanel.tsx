@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { useKeys, type KeyProvider } from "@/lib/keys";
-import { Button, cx, inputClass, ShieldIcon } from "./ui";
+import { Button, checkboxClass, cx, inputClass, ShieldIcon } from "./ui";
 
 const PROVIDERS: { id: KeyProvider; label: string; placeholder: string; uses: string }[] = [
   { id: "openai", label: "OpenAI", placeholder: "sk-...", uses: "Transcription + minutes" },
@@ -12,10 +12,10 @@ const PROVIDERS: { id: KeyProvider; label: string; placeholder: string; uses: st
 
 export function PrivacyNotice({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={cx("flex gap-3 rounded-lg bg-emerald-50 text-emerald-900 ring-1 ring-emerald-200", compact ? "p-3 text-xs" : "p-4 text-sm")}>
-      <ShieldIcon className="mt-0.5 shrink-0 text-emerald-600" />
+    <div className={cx("flex gap-3 rounded-2xl bg-subtle text-fg-secondary ring-1 ring-inset ring-line", compact ? "p-3 text-xs" : "p-4 text-sm")}>
+      <ShieldIcon className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
       <p>
-        <strong className="font-semibold">Your key and audio go directly from your browser to the provider you choose;</strong>{" "}
+        <strong className="font-semibold text-fg">Your key and audio go directly from your browser to the provider you choose;</strong>{" "}
         this site has no backend that sees them. Keys stay in memory unless you tick &ldquo;remember in this tab&rdquo;, which
         uses sessionStorage and is cleared when the tab closes.
       </p>
@@ -41,9 +41,9 @@ export function KeysPanel({
       <div className={cx("grid gap-3", providers.length > 1 && "sm:grid-cols-3")}>
         {providers.map((p) => (
           <div key={p.id}>
-            <label htmlFor={`${id}-${p.id}`} className="flex items-baseline justify-between text-sm font-medium text-zinc-800">
+            <label htmlFor={`${id}-${p.id}`} className="flex items-baseline justify-between text-sm font-medium text-fg">
               {p.label} key
-              <span className="text-xs font-normal text-zinc-500">{p.uses}</span>
+              <span className="text-xs font-normal text-fg-muted">{p.uses}</span>
             </label>
             <input
               id={`${id}-${p.id}`}
@@ -59,21 +59,21 @@ export function KeysPanel({
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-        <label className="flex items-center gap-2 text-zinc-700">
+        <label className="flex items-center gap-2 text-fg-secondary">
           <input
             type="checkbox"
             checked={remember}
             onChange={(e) => setRemember(e.target.checked)}
-            className="size-4 rounded border-zinc-300 text-indigo-600 focus:ring-indigo-600"
+            className={checkboxClass}
           />
           Remember in this tab
         </label>
-        <label className="flex items-center gap-2 text-zinc-700">
+        <label className="flex items-center gap-2 text-fg-secondary">
           <input
             type="checkbox"
             checked={reveal}
             onChange={(e) => setReveal(e.target.checked)}
-            className="size-4 rounded border-zinc-300 text-indigo-600 focus:ring-indigo-600"
+            className={checkboxClass}
           />
           Show keys
         </label>

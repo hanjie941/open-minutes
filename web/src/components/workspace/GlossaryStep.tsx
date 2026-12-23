@@ -49,11 +49,11 @@ export function GlossaryStep({
       <div className="grid gap-6 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <div className="flex items-center justify-between">
-            <label htmlFor={id} className="text-sm font-medium text-zinc-800">
+            <label htmlFor={id} className="text-sm font-medium text-fg">
               Glossary JSON
             </label>
             {onReset && (
-              <button type="button" onClick={onReset} className="text-xs text-zinc-500 hover:text-zinc-900">
+              <button type="button" onClick={onReset} className="text-xs text-fg-muted hover:text-fg">
                 Reset
               </button>
             )}
@@ -66,9 +66,9 @@ export function GlossaryStep({
             rows={16}
             aria-invalid={!!error}
             aria-describedby={`${id}-status`}
-            className={cx(textareaClass, "mt-1.5 min-h-72", error && "ring-red-400 focus:ring-red-500")}
+            className={cx(textareaClass, "mt-1.5 min-h-72", error && "ring-danger focus:ring-danger")}
           />
-          <p id={`${id}-status`} className={cx("mt-2 text-xs", error ? "text-red-700" : "text-zinc-500")} role="status">
+          <p id={`${id}-status`} className={cx("mt-2 text-xs", error ? "text-danger" : "text-fg-muted")} role="status">
             {error ?? (
               <>
                 Valid. Shapes: <code className="font-mono">{'{"rules":[{"wrong":[...],"right":"..."}]}'}</code> or a flat{" "}
@@ -79,10 +79,10 @@ export function GlossaryStep({
           </p>
           {terms.length > 0 && (
             <div className="mt-4">
-              <div className="text-xs font-medium text-zinc-700">Authoritative spellings sent to the model</div>
+              <div className="text-xs font-medium text-fg-secondary">Authoritative spellings sent to the model</div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {terms.map((t) => (
-                  <Badge key={t} className="bg-white text-zinc-700 ring-zinc-300">
+                  <Badge key={t} className="bg-page text-fg-secondary ring-line">
                     {t}
                   </Badge>
                 ))}
@@ -93,8 +93,8 @@ export function GlossaryStep({
 
         <div className="lg:col-span-3">
           <div className="flex items-baseline justify-between">
-            <h3 className="text-sm font-medium text-zinc-800">Live repair log</h3>
-            <span className="text-xs text-zinc-500" aria-live="polite">
+            <h3 className="text-sm font-medium text-fg">Live repair log</h3>
+            <span className="text-xs text-fg-muted" aria-live="polite">
               {entries.length} replacement{entries.length === 1 ? "" : "s"} across {summary.length} rule
               {summary.length === 1 ? "" : "s"}
             </span>
@@ -104,34 +104,34 @@ export function GlossaryStep({
               {summary.map((g) => (
                 <span
                   key={`${g.found}-${g.replacement}`}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-xs ring-1 ring-zinc-200"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-surface px-2 py-1 text-xs ring-1 ring-line"
                 >
-                  <del className="text-red-600">{g.found}</del>
-                  <span className="text-zinc-400" aria-hidden="true">→</span>
-                  <ins className="font-medium text-emerald-700 no-underline">{g.replacement}</ins>
-                  <span className="text-zinc-400">×{g.count}</span>
+                  <del className="text-red-600 dark:text-red-400">{g.found}</del>
+                  <span className="text-fg-muted" aria-hidden="true">→</span>
+                  <ins className="font-medium text-emerald-700 no-underline dark:text-emerald-400">{g.replacement}</ins>
+                  <span className="text-fg-muted">×{g.count}</span>
                 </span>
               ))}
             </div>
           )}
           <Card className="mt-3 overflow-hidden">
             {entries.length === 0 ? (
-              <p className="p-6 text-sm text-zinc-500">
+              <p className="p-6 text-sm text-fg-muted">
                 {error ? "Fix the glossary JSON to see repairs." : "No replacements. The transcript already matches the glossary."}
               </p>
             ) : (
-              <ol className="max-h-[32rem] divide-y divide-zinc-100 overflow-y-auto">
+              <ol className="max-h-[32rem] divide-y divide-line overflow-y-auto">
                 {entries.map((e, i) => (
                   <li key={i} className="px-4 py-3 text-sm">
                     <div className="mb-1 flex items-center gap-2">
-                      <span className="font-mono text-xs text-zinc-500">[{formatTimestamp(e.timestamp)}]</span>
+                      <span className="font-mono text-xs text-fg-muted">[{formatTimestamp(e.timestamp)}]</span>
                       <Badge className={colorFor(e.speaker)}>{e.speaker}</Badge>
                     </div>
-                    <p className="leading-relaxed text-zinc-700">
+                    <p className="leading-relaxed text-fg-secondary">
                       {e.before.length >= 48 && "…"}
                       {e.before}
-                      <del className="rounded bg-red-50 px-0.5 text-red-700">{e.found}</del>
-                      <ins className="ml-0.5 rounded bg-emerald-50 px-0.5 font-medium text-emerald-800 no-underline">
+                      <del className="rounded bg-red-50 px-0.5 text-red-700 dark:bg-red-500/15 dark:text-red-300">{e.found}</del>
+                      <ins className="ml-0.5 rounded bg-emerald-50 px-0.5 font-medium text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 no-underline">
                         {e.replacement}
                       </ins>
                       {e.after}

@@ -1,30 +1,65 @@
 @import "tailwindcss";
+/* Verbatim copy of the shared mrjacklee.com brand tokens; update it from the monorepo rather than editing here. */
+@import "./brand-tokens.css";
 
-@theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), var(--brand-font-sans);
+  --font-mono: var(--font-geist-mono), var(--brand-font-mono);
+
+  --color-page: var(--brand-bg);
+  --color-surface: var(--brand-bg-elevated);
+  --color-subtle: var(--brand-bg-subtle);
+  --color-muted: var(--brand-bg-muted);
+  --color-hover: var(--brand-hover);
+  --color-fg: var(--brand-text);
+  --color-fg-secondary: var(--brand-text-secondary);
+  --color-fg-muted: var(--brand-text-muted);
+  --color-line: var(--brand-border);
+  --color-line-subtle: var(--brand-border-subtle);
+  --color-primary: var(--brand-btn-primary-bg);
+  --color-primary-fg: var(--brand-btn-primary-fg);
+  --color-primary-hover: var(--brand-btn-primary-hover);
+  --color-secondary: var(--brand-btn-secondary-bg);
+  --color-secondary-fg: var(--brand-btn-secondary-fg);
+  --color-secondary-hover: var(--brand-btn-secondary-hover-bg);
+  --color-secondary-hover-fg: var(--brand-btn-secondary-hover-fg);
+  --color-ring: var(--brand-ring);
+  --color-danger: var(--brand-danger);
+  --color-danger-bg: var(--brand-danger-bg);
+  --color-dots: var(--brand-canvas-dots);
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
-  @apply bg-zinc-50 text-zinc-900 antialiased;
+  @apply bg-page text-fg antialiased;
+  letter-spacing: var(--brand-tracking);
+}
+
+::selection {
+  background: var(--brand-selection);
 }
 
 /* Rendered minutes. Kept hand-written so the docx export and the screen look alike. */
 .minutes {
-  @apply text-[15px] leading-relaxed text-zinc-800;
+  @apply text-[15px] leading-relaxed text-fg;
 }
 .minutes h1 {
-  @apply mb-4 text-2xl font-semibold tracking-tight text-zinc-900;
+  @apply mb-4 text-2xl font-semibold tracking-tight text-fg;
 }
 .minutes h2 {
-  @apply mt-8 mb-3 border-b border-zinc-200 pb-1.5 text-lg font-semibold text-zinc-900;
+  @apply mt-8 mb-3 border-b border-line pb-1.5 text-lg font-semibold text-fg;
 }
 .minutes h3 {
-  @apply mt-5 mb-2 text-base font-semibold text-zinc-900;
+  @apply mt-5 mb-2 text-base font-semibold text-fg;
 }
 .minutes p {
   @apply my-3;
@@ -36,26 +71,26 @@ body {
   @apply my-3 list-decimal space-y-1.5 pl-6;
 }
 .minutes li::marker {
-  @apply text-zinc-400;
+  @apply text-fg-muted;
 }
 .minutes table {
   @apply my-4 w-full border-collapse overflow-hidden text-sm;
 }
 .minutes thead th {
-  @apply border border-zinc-200 bg-indigo-50 px-3 py-2 text-left font-semibold text-zinc-900;
+  @apply border border-line bg-muted px-3 py-2 text-left font-semibold text-fg;
 }
 .minutes td {
-  @apply border border-zinc-200 px-3 py-2 align-top;
+  @apply border border-line px-3 py-2 align-top;
 }
 .minutes code {
-  @apply rounded bg-zinc-100 px-1 py-0.5 font-mono text-[13px];
+  @apply rounded bg-muted px-1 py-0.5 font-mono text-[13px];
 }
 .minutes em {
-  @apply text-zinc-500;
+  @apply text-fg-muted;
 }
 .minutes hr {
-  @apply my-6 border-zinc-200;
+  @apply my-6 border-line;
 }
 .minutes .tbc {
-  @apply font-bold whitespace-nowrap text-red-700;
+  @apply font-bold whitespace-nowrap text-danger;
 }

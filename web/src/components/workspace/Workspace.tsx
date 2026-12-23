@@ -116,38 +116,38 @@ export function Workspace({ input, headerExtra }: { input: WorkspaceInput; heade
 
   return (
     <div>
-      <div className="sticky top-14 z-20 border-b border-zinc-200 bg-white/90 backdrop-blur">
+      <div className="sticky top-14 z-20 border-b border-line bg-page/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 sm:px-6 md:flex-row md:items-center md:justify-between">
           <nav aria-label="Workspace steps" className="-mx-1 overflow-x-auto">
             <ol className="flex min-w-max items-center gap-1 px-1">
               {STEPS.map((label, i) => (
                 <li key={label} className="flex items-center gap-1">
-                  {i > 0 && <span className="h-px w-4 bg-zinc-300" aria-hidden="true" />}
+                  {i > 0 && <span className="h-px w-4 bg-line" aria-hidden="true" />}
                   <button
                     type="button"
                     onClick={() => setStep(i)}
                     aria-current={step === i ? "step" : undefined}
                     className={cx(
                       "flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-sm transition-colors",
-                      step === i ? "bg-indigo-50 text-indigo-800" : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900",
+                      step === i ? "bg-muted text-fg" : "text-fg-secondary hover:bg-hover hover:text-fg",
                     )}
                   >
                     <span
                       className={cx(
                         "grid size-6 place-items-center rounded-full text-xs font-semibold",
-                        step === i ? "bg-indigo-600 text-white" : i < step ? "bg-indigo-100 text-indigo-700" : "bg-zinc-200 text-zinc-600",
+                        step === i ? "bg-primary text-primary-fg" : i < step ? "bg-line text-fg" : "text-fg-muted ring-1 ring-inset ring-line",
                       )}
                     >
                       {i + 1}
                     </span>
                     <span className="font-medium">{label}</span>
-                    {badges[i] && <span className="hidden text-xs text-zinc-400 lg:inline">{badges[i]}</span>}
+                    {badges[i] && <span className="hidden text-xs text-fg-muted lg:inline">{badges[i]}</span>}
                   </button>
                 </li>
               ))}
             </ol>
           </nav>
-          <div className="flex items-center gap-3 text-xs text-zinc-500">
+          <div className="flex items-center gap-3 text-xs text-fg-muted">
             <span className="truncate font-mono" title={input.sourceName}>
               {input.sourceName} · {formatTimestamp(input.duration)}
             </span>
@@ -208,7 +208,7 @@ export function Workspace({ input, headerExtra }: { input: WorkspaceInput; heade
           />
         )}
 
-        <div className="mt-10 flex items-center justify-between border-t border-zinc-200 pt-6">
+        <div className="mt-10 flex items-center justify-between border-t border-line pt-6">
           <Button variant="ghost" onClick={() => setStep((s) => s - 1)} disabled={step === 0}>
             ← Back
           </Button>
